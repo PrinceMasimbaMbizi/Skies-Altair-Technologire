@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070713">
   <meta name="description"
     content="Skies Altair Technologies builds intelligent websites, custom software, AI solutions and DevOps infrastructure. Where Intelligence Meets Design.">
@@ -338,11 +338,399 @@
         margin-bottom: 12px
       }
     }
+
+
+    /* ==========================================
+   SKIES ALTAIR — CINEMATIC PAGE LOADER
+========================================== */
+
+    .sa-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(47, 47, 105, .34), transparent 42%),
+        #070713;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .75s ease, visibility .75s ease;
+    }
+
+    .sa-loader.is-leaving {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sa-loader-grid {
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(55, 232, 255, .13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(55, 232, 255, .13) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse at center, #000 5%, transparent 72%);
+    }
+
+    .sa-loader:before,
+    .sa-loader:after {
+      content: "";
+      position: absolute;
+      width: min(70vw, 650px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(55, 232, 255, .09);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 34px rgba(55, 232, 255, .018),
+        0 0 0 78px rgba(250, 66, 208, .018);
+      animation: saLoaderPulse 4s ease-in-out infinite;
+    }
+
+    .sa-loader:after {
+      width: min(48vw, 440px);
+      border-color: rgba(250, 66, 208, .13);
+      animation-delay: -2s;
+    }
+
+    .sa-loader-content {
+      position: relative;
+      z-index: 2;
+      width: min(390px, calc(100% - 48px));
+      text-align: center;
+    }
+
+    .sa-loader-emblem {
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 25px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .sa-loader-logo {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 20px rgba(55, 232, 255, .4));
+      animation: saLogoFloat 3s ease-in-out infinite;
+    }
+
+    .sa-loader-orbit {
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(55, 232, 255, .6);
+      border-radius: 28%;
+      transform: rotate(45deg);
+      box-shadow: 0 0 22px rgba(55, 232, 255, .12);
+    }
+
+    .sa-orbit-one {
+      animation: saOrbitSpin 8s linear infinite;
+    }
+
+    .sa-orbit-two {
+      inset: 16px;
+      border-color: rgba(250, 66, 208, .65);
+      border-radius: 50%;
+      border-style: dashed;
+      animation: saOrbitSpin 12s linear infinite reverse;
+    }
+
+    .sa-loader-scan {
+      position: absolute;
+      z-index: 3;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      top: 50%;
+      background: linear-gradient(90deg, transparent, #37e8ff, transparent);
+      box-shadow: 0 0 12px #37e8ff;
+      animation: saScan 2.2s ease-in-out infinite;
+    }
+
+    .sa-loader-brand {
+      color: #f7f7ff;
+      font: 800 22px Manrope, Arial, sans-serif;
+      letter-spacing: .22em;
+    }
+
+    .sa-loader-brand span {
+      color: #37e8ff;
+    }
+
+    .sa-loader-subtitle {
+      color: #a8abc5;
+      font: 9px "DM Mono", monospace;
+      letter-spacing: .58em;
+      margin: 8px 0 20px 6px;
+    }
+
+    .sa-loader-tagline {
+      color: #777d9c;
+      font: 8px "DM Mono", monospace;
+      letter-spacing: .2em;
+    }
+
+    .sa-loader-progress {
+      height: 2px;
+      width: 100%;
+      margin: 27px 0 11px;
+      background: rgba(255, 255, 255, .1);
+      overflow: hidden;
+    }
+
+    .sa-loader-progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #fa42d0, #8a72ff, #37e8ff);
+      box-shadow: 0 0 14px #37e8ff;
+      transition: width .25s ease;
+    }
+
+    .sa-loader-status {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #737b9b;
+      font: 8px "DM Mono", monospace;
+      letter-spacing: .1em;
+    }
+
+    .sa-loader-status #saLoaderPercent {
+      color: #37e8ff;
+    }
+
+    .sa-loader-corner {
+      position: absolute;
+      color: rgba(161, 171, 208, .45);
+      font: 8px "DM Mono", monospace;
+      letter-spacing: .15em;
+    }
+
+    .sa-loader-top {
+      top: 28px;
+      left: 30px;
+    }
+
+    .sa-loader-bottom {
+      bottom: 28px;
+      right: 30px;
+    }
+
+    @keyframes saOrbitSpin {
+      to {
+        transform: rotate(405deg);
+      }
+    }
+
+    @keyframes saScan {
+
+      0%,
+      100% {
+        transform: translateY(-43px);
+        opacity: 0;
+      }
+
+      20%,
+      80% {
+        opacity: 1;
+      }
+
+      50% {
+        transform: translateY(43px);
+      }
+    }
+
+    @keyframes saLogoFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-5px) scale(1.035);
+      }
+    }
+
+    @keyframes saLoaderPulse {
+
+      0%,
+      100% {
+        transform: scale(.96);
+        opacity: .55;
+      }
+
+      50% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    @media(max-width:600px) {
+      .sa-loader-emblem {
+        width: 120px;
+        height: 120px;
+      }
+
+      .sa-loader-logo {
+        width: 70px;
+        height: 70px;
+      }
+
+      .sa-loader-brand {
+        font-size: 18px;
+      }
+
+      .sa-loader-top {
+        top: 18px;
+        left: 18px;
+      }
+
+      .sa-loader-bottom {
+        right: 18px;
+        bottom: 18px;
+        font-size: 7px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .sa-loader *,
+      .sa-loader:before,
+      .sa-loader:after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* ==========================================
+   SKIES ALTAIR — MOBILE SCREEN FIX
+========================================== */
+
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+
+    @media (max-width: 760px) {
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 0;
+        position: relative;
+      }
+
+      main,
+      section,
+      header,
+      footer,
+      .wrap {
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      img,
+      video,
+      iframe {
+        max-width: 100%;
+      }
+
+
+      .wrap,
+      .grid,
+      .service-grid,
+      .project-grid,
+      .about-grid,
+      .contact-grid {
+        min-width: 0;
+      }
+
+
+      h1,
+      h2,
+      h3,
+      p,
+      span {
+        overflow-wrap: break-word;
+      }
+
+
+      body {
+        touch-action: pan-y;
+      }
+
+
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        touch-action: manipulation;
+      }
+    }
   </style>
 
 </head>
 
 <body>
+
+  <!-- loading code -->
+  <div class="sa-loader" id="saLoader" role="status" aria-live="polite">
+    <div class="sa-loader-grid"></div>
+
+    <div class="sa-loader-content">
+      <div class="sa-loader-emblem">
+        <span class="sa-loader-orbit sa-orbit-one"></span>
+        <span class="sa-loader-orbit sa-orbit-two"></span>
+
+        <img src="assets/Skies_Altair_LOGO.webp" alt="Skies Altair" class="sa-loader-logo">
+
+        <span class="sa-loader-scan"></span>
+      </div>
+
+      <div class="sa-loader-brand">SKIES <span>ALTAIR</span></div>
+      <div class="sa-loader-subtitle">TECHNOLOGIES</div>
+
+      <div class="sa-loader-tagline">
+        WHERE INTELLIGENCE MEETS DESIGN
+      </div>
+
+      <div class="sa-loader-progress">
+        <span id="saLoaderProgress"></span>
+      </div>
+
+      <div class="sa-loader-status">
+        <span id="saLoaderPercent">00</span>
+        <span id="saLoaderMessage">INITIALISING DIGITAL EXPERIENCE</span>
+      </div>
+    </div>
+
+    <div class="sa-loader-corner sa-loader-top">
+      SA / SYSTEM STARTUP
+    </div>
+
+    <div class="sa-loader-corner sa-loader-bottom">
+      DESIGN · ENGINEERING · INTELLIGENCE
+    </div>
+  </div>
+  <!-- END LOADER -->
+
   <div class="ambient ambient-a"></div>
   <div class="ambient ambient-b"></div>
   <div class="grain"></div>

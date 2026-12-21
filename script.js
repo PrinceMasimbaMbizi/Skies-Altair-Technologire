@@ -460,3 +460,84 @@ Sent through the Skies Altair Technologies website.`
 
 
 })();
+
+
+// ==========================================
+// SKIES ALTAIR CINEMATIC PAGE LOADER
+// ==========================================
+
+const saLoader = document.getElementById("saLoader");
+const saProgress = document.getElementById("saLoaderProgress");
+const saPercent = document.getElementById("saLoaderPercent");
+const saMessage = document.getElementById("saLoaderMessage");
+
+if (saLoader) {
+
+  let progress = 0;
+  let finished = false;
+
+  const messages = [
+    "INITIALISING DIGITAL EXPERIENCE",
+    "LOADING CREATIVE SYSTEMS",
+    "CONNECTING IDEAS & TECHNOLOGY",
+    "PREPARING YOUR EXPERIENCE"
+  ];
+
+  const paintProgress = value => {
+
+    progress = Math.min(100, Math.max(progress, value));
+
+    if (saProgress)
+      saProgress.style.width = `${progress}%`;
+
+    if (saPercent)
+      saPercent.textContent = String(Math.round(progress)).padStart(2, "0");
+
+    if (saMessage)
+      saMessage.textContent = messages[Math.min(3, Math.floor(progress / 25))];
+  };
+
+  const progressTimer = window.setInterval(() => {
+
+    if (progress < 88) {
+      paintProgress(progress + (progress < 35 ? 3 : 1));
+    }
+
+  }, 65);
+
+  const finishLoader = () => {
+
+    if (finished) return;
+
+    finished = true;
+
+    window.clearInterval(progressTimer);
+
+    paintProgress(100);
+
+    window.setTimeout(() => {
+
+      saLoader.classList.add("is-leaving");
+
+      window.setTimeout(() => {
+        saLoader.remove();
+      }, 850);
+
+    }, 350);
+  };
+
+  if (document.readyState === "complete") {
+
+    window.setTimeout(finishLoader, 650);
+
+  } else {
+
+    window.addEventListener("load", () => {
+      window.setTimeout(finishLoader, 10000);
+    }, { once: true });
+
+  }
+
+  // Safety timeout
+  window.setTimeout(finishLoader, 8000);
+}
