@@ -461,9 +461,8 @@ Sent through the Skies Altair Technologies website.`
 
 })();
 
-
 // ==========================================
-// SKIES ALTAIR CINEMATIC PAGE LOADER
+// SKIES ALTAIR — REAL RESOURCE LOADER
 // ==========================================
 
 const saLoader = document.getElementById("saLoader");
@@ -473,71 +472,221 @@ const saMessage = document.getElementById("saLoaderMessage");
 
 if (saLoader) {
 
-  let progress = 0;
-  let finished = false;
-
   const messages = [
-    "INITIALISING DIGITAL EXPERIENCE",
-    "LOADING CREATIVE SYSTEMS",
-    "CONNECTING IDEAS & TECHNOLOGY",
-    "PREPARING YOUR EXPERIENCE"
+    "LOADING WEBSITE RESOURCES",
+    "PREPARING VISUAL EXPERIENCES",
+    "LOADING IMAGES & GRAPHICS",
+    "INITIALISING DIGITAL SYSTEMS",
+    "OPTIMISING YOUR EXPERIENCE"
   ];
 
-  const paintProgress = value => {
+  let completed = 0;
+  let total = 0;
+  let finished = false;
 
-    progress = Math.min(100, Math.max(progress, value));
+  function updateProgress() {
 
-    if (saProgress)
-      saProgress.style.width = `${progress}%`;
+    const percentage = total
+      ? Math.round((completed / total) * 100)
+      : 0;
 
-    if (saPercent)
-      saPercent.textContent = String(Math.round(progress)).padStart(2, "0");
-
-    if (saMessage)
-      saMessage.textContent = messages[Math.min(3, Math.floor(progress / 25))];
-  };
-
-  const progressTimer = window.setInterval(() => {
-
-    if (progress < 88) {
-      paintProgress(progress + (progress < 35 ? 3 : 1));
+    if (saProgress) {
+      saProgress.style.width = percentage + "%";
     }
 
-  }, 65);
+    if (saPercent) {
+      saPercent.textContent =
+        String(percentage).padStart(2, "0");
+    }
 
-  const finishLoader = () => {
+    if (saMessage) {
+      const index = Math.min(
+        messages.length - 1,
+        Math.floor(percentage / 20)
+      );
+
+      saMessage.textContent = messages[index];
+    }
+  }
+
+  // Load and decode an image
+  function loadImage(source) {
+
+    return new Promise(resolve => {
+
+      const image = new Image();
+
+      const timeout = setTimeout(() => {
+        resolve();
+      }, 20000);
+
+      function complete() {
+        clearTimeout(timeout);
+        completed++;
+        updateProgress();
+        resolve();
+      }
+
+      image.onload = async () => {
+
+        try {
+          if (image.decode) {
+            await image.decode();
+          }
+        } catch (error) {
+          // Continue if decoding is unavailable.
+        }
+
+        complete();
+      };
+
+      image.onerror = complete;
+
+      image.src = source;
+
+      if (image.complete) {
+        complete();
+      }
+    });
+  }
+
+  // Wait for the initial document and browser resources
+  async function startLoading() {
+
+    if (document.readyState !== "complete") {
+
+      await new Promise(resolve => {
+        window.addEventListener("load", resolve, {
+          once: true
+        });
+      });
+
+    }
+
+    // Wait for website fonts
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    // Collect all website images
+    const imageSources = new Set();
+
+    document.querySelectorAll("img").forEach(image => {
+
+      // Force lazy images to load before opening the website
+      image.loading = "eager";
+
+      const source = image.currentSrc || image.src;
+
+      if (source) {
+        imageSources.add(source);
+      }
+
+    });
+
+    // Include images used inside the service explorer
+    if (typeof serviceDetails !== "undefined") {
+
+      Object.values(serviceDetails).forEach(service => {
+
+        service.images?.forEach(item => {
+
+          if (item.image) {
+            imageSources.add(
+              new URL(item.image, document.baseURI).href
+            );
+          }
+
+        });
+
+      });
+
+    }
+
+    // Collect CSS background images
+    document.querySelectorAll("*").forEach(element => {
+
+      const styles = [
+        getComputedStyle(element),
+        getComputedStyle(element, "::before"),
+        getComputedStyle(element, "::after")
+      ];
+
+      styles.forEach(style => {
+
+        const background = style.backgroundImage;
+
+        if (!background || background === "none") return;
+
+        const matches = background.matchAll(
+          /url\(["']?(.*?)["']?\)/g
+        );
+
+        for (const match of matches) {
+
+          if (match[1]) {
+            imageSources.add(
+              new URL(match[1], document.baseURI).href
+            );
+          }
+
+        }
+
+      });
+
+    });
+
+    const sources = [...imageSources];
+
+    total = sources.length;
+    completed = 0;
+
+    updateProgress();
+
+    // Wait for all collected images to load or fail
+    await Promise.all(
+      sources.map(source => loadImage(source))
+    );
+
+    // Wait for browser rendering
+    await new Promise(resolve => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(resolve);
+      });
+    });
+
+    finishLoader();
+  }
+
+  function finishLoader() {
 
     if (finished) return;
 
     finished = true;
 
-    window.clearInterval(progressTimer);
+    if (saProgress) {
+      saProgress.style.width = "100%";
+    }
 
-    paintProgress(100);
+    if (saPercent) {
+      saPercent.textContent = "100";
+    }
 
-    window.setTimeout(() => {
+    if (saMessage) {
+      saMessage.textContent = "YOUR EXPERIENCE IS READY";
+    }
+
+    setTimeout(() => {
 
       saLoader.classList.add("is-leaving");
 
-      window.setTimeout(() => {
+      setTimeout(() => {
         saLoader.remove();
       }, 850);
 
-    }, 350);
-  };
-
-  if (document.readyState === "complete") {
-
-    window.setTimeout(finishLoader, 650);
-
-  } else {
-
-    window.addEventListener("load", () => {
-      window.setTimeout(finishLoader, 10000);
-    }, { once: true });
-
+    }, 500);
   }
 
-  // Safety timeout
-  window.setTimeout(finishLoader, 8000);
+  startLoading();
+
 }
