@@ -1,1337 +1,1310 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skies Altair Technologies</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Syne:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="skies.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070713">
+  <meta name="description"
+    content="Skies Altair Technologies builds intelligent websites, custom software, AI solutions and DevOps infrastructure. Where Intelligence Meets Design.">
+  <title>Skies Altair Technologies | Where Intelligence Meets Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 
+  <style>
+    /* Project payment section */
+    .payment-section {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(76px, 9vw, 125px) 0;
+      background: linear-gradient(135deg, rgba(0, 240, 255, .045), transparent 42%), linear-gradient(315deg, rgba(255, 0, 212, .045), transparent 45%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line)
+    }
 
+    .payment-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: center
+    }
 
-    <style>
-        /* ===== PAGE BACKGROUND ===== */
+    .payment-intro h2 {
+      margin: 18px 0;
+      font-size: clamp(2.5rem, 5vw, 4.7rem);
+      line-height: 1.02;
+      letter-spacing: -.06em
+    }
 
+    .payment-intro h2 em {
+      font-style: normal;
+      color: var(--cyan)
+    }
 
-        /* ===== SECTION WRAPPER ===== */
-        .packages-section {
-            padding: 80px 20px;
-            text-align: center;
-            color: white;
-        }
+    .payment-intro .body-copy {
+      max-width: 490px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0 0 28px
+    }
 
-        .packages-section h1 {
-            font-size: 40px;
-            margin-bottom: 50px;
-        }
+    .payment-security {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 34px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .025);
+      max-width: 470px
+    }
 
-        /* ===== FLEX CONTAINER ===== */
-        .packages-container {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-        }
+    .payment-security>span {
+      color: var(--cyan);
+      font-size: 22px
+    }
 
-        /* ===== GLASS CARD DESIGN ===== */
-        .package-card {
-            width: 320px;
-            padding: 35px;
-            border-radius: 20px;
+    .payment-security strong,
+    .payment-security small {
+      display: block
+    }
 
-            /* Glass Effect */
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
+    .payment-security strong {
+      font-size: 13px
+    }
 
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    .payment-security small {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6
+    }
 
-            color: white;
-            transition: 0.4s ease;
-        }
+    .fnb-card {
+      position: relative;
+      padding: clamp(20px, 3vw, 32px);
+      border: 1px solid rgba(0, 240, 255, .25);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(20, 24, 48, .96), rgba(9, 10, 25, .98));
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .07)
+    }
 
-        .package-card:hover {
-            transform: translateY(-12px);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-        }
+    .fnb-card:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      border-radius: 24px 24px 0 0;
+      background: linear-gradient(90deg, var(--cyan), var(--pink))
+    }
 
-        /* Highlight Premium */
-        .premium {
-            border: 2px solid #c084fc;
-        }
+    .fnb-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px
+    }
 
-        /* Title */
-        .package-title {
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
+    .bank-label,
+    .payment-reference>span {
+      font: 10px var(--mono);
+      letter-spacing: .13em;
+      color: var(--cyan)
+    }
 
-        /* Service List */
-        .package-card ul {
-            list-style: none;
-            padding: 0;
-        }
+    .fnb-card-top h3 {
+      font-size: 25px;
+      margin: 8px 0 0
+    }
 
-        .package-card ul li {
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 15px;
-        }
+    .fnb-brand-mark {
+      text-align: right;
+      display: grid;
+      gap: 2px
+    }
 
-        .package-card ul li:last-child {
-            border-bottom: none;
-        }
+    .fnb-brand-mark strong {
+      font-size: 30px;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: -.08em
+    }
 
-        /* Description */
-        .package-description {
-            margin-top: 20px;
-            font-size: 14px;
-            opacity: 0.9;
-        }
+    .fnb-brand-mark small {
+      font-size: 9px;
+      color: var(--muted)
+    }
 
-        /* Button */
-        .package-btn {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 25px;
-            background: white;
-            color: #48176F;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
+    .bank-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 23px 0
+    }
 
-        .package-btn:hover {
-            background: #e9d5ff;
-        }
+    .bank-details {
+      display: grid;
+      gap: 0
+    }
 
-        .email-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 14px 0;
-            background: linear-gradient(135deg, #ff5acd, #7a2cff);
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: 30px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(122, 44, 255, 0.35);
-        }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07)
+    }
 
-        .email-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(122, 44, 255, 0.55);
-            background: linear-gradient(135deg, #7a2cff, #ff5acd);
-        }
+    .bank-row>span,
+    .bank-row>div>span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px
+    }
 
-        .email-btn:active {
-            transform: translateY(0);
-            box-shadow: 0 6px 14px rgba(122, 44, 255, 0.4);
-        }
-    </style>
+    .bank-row strong {
+      display: block;
+      text-align: right;
+      font-size: 12px;
+      overflow-wrap: anywhere
+    }
 
+    .copy-row>div {
+      min-width: 0
+    }
 
-    <!-- WhatsApp Button -->
+    .copy-row button {
+      flex: 0 0 auto;
+      border: 1px solid rgba(0, 240, 255, .3);
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: rgba(0, 240, 255, .08);
+      color: var(--cyan);
+      font: 10px var(--mono);
+      cursor: pointer;
+      transition: .2s
+    }
 
+    .copy-row button:hover {
+      background: rgba(0, 240, 255, .17);
+      transform: translateY(-1px)
+    }
 
-    <style>
-        .whatsapp-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background-color: #25D366;
-            /* WhatsApp green */
-            color: #ffffff;
-            padding: 14px 24px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+    .payment-reference {
+      display: grid;
+      gap: 7px;
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid rgba(0, 240, 255, .18);
+      border-radius: 13px;
+      background: rgba(0, 240, 255, .045)
+    }
 
-        .whatsapp-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(37, 211, 102, 0.55);
-        }
-    </style>
+    .payment-reference strong {
+      font-size: 13px
+    }
 
+    .payment-reference small {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .bank-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      font: 9px var(--mono);
+      letter-spacing: .07em;
+      color: var(--muted)
+    }
+
+    .bank-copy-status {
+      min-height: 14px;
+      margin: 8px 0 0;
+      color: var(--cyan);
+      font-size: 11px
+    }
+
+    .payment-process {
+      margin-top: clamp(55px, 7vw, 90px);
+      padding-top: 28px;
+      border-top: 1px solid var(--line)
+    }
+
+    .payment-process-heading h3 {
+      margin: 10px 0 24px;
+      font-size: clamp(1.35rem, 2.5vw, 2rem)
+    }
+
+    .payment-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .payment-steps>div {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .025)
+    }
+
+    .payment-steps b {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--cyan);
+      font: 12px var(--mono)
+    }
+
+    .payment-steps strong {
+      display: block;
+      font-size: 13px
+    }
+
+    .payment-steps p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7
+    }
+
+    @media(max-width:850px) {
+      .payment-layout {
+        grid-template-columns: 1fr;
+        gap: 35px
+      }
+
+      .payment-intro .body-copy {
+        max-width: 650px
+      }
+
+      .payment-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:520px) {
+      .payment-section {
+        padding: 64px 0
+      }
+
+      .fnb-card {
+        padding: 19px 15px;
+        border-radius: 18px
+      }
+
+      .fnb-card-top h3 {
+        font-size: 21px
+      }
+
+      .fnb-brand-mark strong {
+        font-size: 26px
+      }
+
+      .bank-row {
+        align-items: flex-start
+      }
+
+      .bank-row strong {
+        max-width: 58%;
+        font-size: 11px
+      }
+
+      .copy-row button {
+        padding: 7px 9px
+      }
+
+      .bank-footer {
+        flex-direction: column;
+        line-height: 1.5
+      }
+
+      .payment-steps {
+        grid-template-columns: 1fr
+      }
+
+      .payment-steps>div {
+        padding: 17px
+      }
+
+      .payment-steps b {
+        margin-bottom: 12px
+      }
+    }
+  </style>
 
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loader-ring"></div>
-        <div class="loading-text">Skies Altair Technologies loading...</div>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="grain"></div>
+  <header class="header" id="top">
+    <a class="brand" href="#home" aria-label="Skies Altair Technologies home">
+      <img src="assets/Skies_Altair_LOGO.webp" alt="Skies Altair Technologies logo">
+      <span>SKIES ALTAIR<small>TECHNOLOGIES</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">Projects</a><a href="#pricing">Pricing</a><a
+        href="#about">About</a>
+      <a class="nav-cta" href="#contact">Start a project <b>↗</b></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-content reveal">
+        <div class="eyebrow"><i></i> TECHNOLOGY · DESIGN · ENGINEERING</div>
+        <h1>Build beyond<br>the <em>expected.</em></h1>
+        <p class="hero-lead">We engineer intelligent digital experiences — from high-performance websites and custom
+          software to AI-powered systems and reliable cloud infrastructure.</p>
+        <div class="hero-actions"><a class="btn primary" href="#contact">Let's build something <b>↗</b></a><a
+            class="btn ghost" href="#work"><span class="play">▶</span> Explore our work</a></div>
+        <div class="hero-signature"><span></span> WHERE INTELLIGENCE MEETS DESIGN.</div>
+      </div>
+      <div class="hero-stage reveal" aria-label="Skies Altair technology visual">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="stage-card">
+          <div class="stage-meta"><span>SA / DIGITAL SYSTEMS</span><span class="online"><i></i> SYSTEM ONLINE</span>
+          </div>
+          <img src="assets/welcome.png" alt="Skies Altair Technologies">
+          <div class="stage-footer"><span>INTELLIGENCE</span><b>×</b><span>DESIGN</span></div>
+        </div>
+    </section>
+
+    <div class="ticker">
+      <div class="ticker-track"><span>WEB ENGINEERING</span><b>✳</b><span>ARTIFICIAL
+          INTELLIGENCE</span><b>✳</b><span>DEVOPS & CLOUD</span><b>✳</b><span>BUSINESS
+          AUTOMATION</span><b>✳</b><span>SOFTWARE SYSTEMS</span><b>✳</b><span>WEB
+          ENGINEERING</span><b>✳</b><span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>DEVOPS & CLOUD</span><b>✳</b>
+      </div>
     </div>
 
-    <!-- Ambient Background -->
-    <div class="ambient-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
+
+    <section class="section wrap" id="services">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">01 / WHAT WE DO</div>
+          <h2>Technology with<br><span class="dim">a clear purpose.</span></h2>
+        </div>
+        <p>We combine engineering, creativity and practical thinking to help businesses launch, operate and grow with
+          confidence.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal"><span class="number">01 / WEB</span>
+          <div class="service-icon">⌘</div>
+          <h3>Web development</h3>
+          <p>Professional digital experiences that build trust, communicate value and turn visitors into enquiries.</p>
+          <ul>
+            <li>Company and business websites</li>
+            <li>Landing pages and content websites</li>
+            <li>Personal brand and portfolio websites</li>
+            <li>E-commerce websites</li>
+            <li>Responsive redesigns and SEO foundations</li>
+          </ul><a href="#services" class="service-link" data-service-detail>Explore Web Development ↗</a>
+        </article>
+        <article class="service-card reveal"><span class="number">02 / SOFTWARE</span>
+          <div class="service-icon">▦</div>
+          <h3>Web applications & software</h3>
+          <p>Custom platforms designed around the way your organisation works — not generic, one-size-fits-all tools.
+          </p>
+          <ul>
+            <li>Business management systems</li>
+            <li>Dashboards, portals and admin panels</li>
+            <li>Database design and management</li>
+            <li>REST APIs and system integrations</li>
+            <li>Authentication and role-based access</li>
+          </ul><a href="#services" class="service-link" data-service-detail>Explore Web Applications & Software ↗</a>
+        </article>
+        <article class="service-card featured reveal"><span class="feature-tag">OUR INNOVATION FOCUS</span><span
+            class="number">03 / AI</span>
+          <div class="service-icon">◎</div>
+          <h3>Artificial intelligence</h3>
+          <p>Useful AI, thoughtfully integrated into real business workflows. We focus on solutions that assist people
+            and make systems more capable.</p>
+          <ul>
+            <li>AI-powered websites and smart chatbots</li>
+            <li>Business knowledge assistants</li>
+            <li>AI workflow automation</li>
+            <li>Document and information processing</li>
+            <li>Model and API integration</li>
+            <li>Retrieval-based assistants grounded in your data</li>
+          </ul><a href="#services" class="service-link" data-service-detail>Explore Artificial Intelligence ↗</a>
+        </article>
+        <article class="service-card reveal"><span class="number">04 / DEVOPS</span>
+          <div class="service-icon">⎈</div>
+          <h3>DevOps & cloud engineering</h3>
+          <p>Modern delivery foundations that help applications deploy consistently, run reliably and scale responsibly.
+          </p>
+          <ul>
+            <li>CI/CD pipeline setup and automation</li>
+            <li>Docker containerisation</li>
+            <li>Cloud deployment and hosting setup</li>
+            <li>Linux server configuration</li>
+            <li>Monitoring, logs and uptime practices</li>
+            <li>Git workflows and release management</li>
+          </ul><a href="#services" class="service-link" data-service-detail>Explore DevOps & Cloud Engineering ↗</a>
+        </article>
+        <article class="service-card reveal"><span class="number">05 / CLOUD</span>
+          <div class="service-icon">☁</div>
+          <h3>Hosting & managed cloud</h3>
+          <p>Hosting options and technical support to keep your digital presence accessible and maintained.</p>
+          <ul>
+            <li>Website and application deployment</li>
+            <li>Domain and hosting configuration</li>
+            <li>Cloud migration assistance</li>
+            <li>Performance and security configuration</li>
+            <li>Maintenance and technical updates</li>
+          </ul><a href="#services" class="service-link" data-service-detail>Explore Hosting & Managed Cloud ↗</a>
+        </article>
+        <article class="service-card reveal"><span class="number">06 / CREATIVE</span>
+          <div class="service-icon">✳</div>
+          <h3>Branding & creative design</h3>
+          <p>Consistent visual communication that gives your business a recognisable and professional identity.</p>
+          <ul>
+            <li>Logo and brand visual design</li>
+            <li>Advertising posters and digital graphics</li>
+            <li>Social media setup and management</li>
+            <li>Digital marketing campaign support</li>
+            <li>Website visuals and content layout</li>
+          </ul><a href="#services" class="service-link" data-service-detail>Explore Branding & Creative Design ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="ai-section">
+      <div class="wrap ai-layout">
+        <div class="ai-visual reveal">
+          <div class="ai-rings"></div>
+          <div class="ai-core"><span>SA</span></div>
+          <div class="ai-node node-1">DATA</div>
+          <div class="ai-node node-2">CONTEXT</div>
+          <div class="ai-node node-3">ACTION</div>
+          <div class="ai-label">AI / INTEGRATION MAP</div>
+        </div>
+        <div class="ai-copy reveal">
+          <div class="eyebrow">02 / INTELLIGENCE, APPLIED</div>
+          <h2>AI that does<br><em>real work.</em></h2>
+          <p>We believe AI should be more than a trend or a chat window. We build practical AI-enabled features that
+            connect to your business knowledge, applications and processes.</p>
+          <div class="ai-points">
+            <div><b>01</b><span><strong>Business-aware assistants</strong><small>Assistants designed to answer from
+                  approved business information and connected data.</small></span></div>
+            <div><b>02</b><span><strong>Workflow automation</strong><small>Reduce repetitive steps by connecting tools,
+                  APIs and intelligent processing.</small></span></div>
+            <div><b>03</b><span><strong>AI product integration</strong><small>Add useful AI capabilities to existing
+                  websites, portals and software.</small></span></div>
+          </div><a class="btn primary" href="#contact">Explore an AI project <b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <section class="section wrap" id="work">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">03 / OUR PROJECT PORTFOLIO</div>
+          <h2>Ideas transformed.<br>
+            <span class="dim">Digital experiences delivered.</span>
+          </h2>
+        </div>
+
+        <p>
+          Explore selected businesses, platforms and digital experiences
+          developed through Skies Altair Technologies.
+        </p>
+      </div>
+
+      <div class="advanced-project-grid">
+
+        <!-- ALTAR BUSINESS SUITE -->
+        <article class="advanced-project-card featured-project reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/altair-logo.png" alt="Altair Business Suite Logo">
+            </div>
+            <span class="project-category">IN-HOUSE PRODUCT</span>
+            <span class="project-number">01</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">FLASK · PYTHON · MYSQL · AI</div>
+            <h3>Altair Business Suite</h3>
+            <p>
+              An integrated business management ecosystem designed
+              to simplify business operations, financial management,
+              customer relationships and business intelligence.
+            </p>
+            <a href="https://altair-business-suites-1.onrender.com" target="_blank" rel="noopener">
+              Explore Platform <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- SCOTT WELDING -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/scott-logo.png" alt="Scott Welding Projects Logo">
+            </div>
+            <span class="project-category">CLIENT WEBSITE</span>
+            <span class="project-number">02</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">WEB DESIGN · DEVELOPMENT</div>
+            <h3>Scott Welding Projects</h3>
+            <p>
+              A professional digital presence for welding,
+              fabrication, structural steelwork and construction services.
+            </p>
+            <a href="#contact">Explore Project <span>↗</span></a>
+          </div>
+        </article>
+
+        <!-- SKYLENDS -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/skylends.jpeg" alt="SkyLends Investments Logo">
+            </div>
+            <span class="project-category">FINANCIAL PLATFORM</span>
+            <span class="project-number">03</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">PYTHON · FLASK · MYSQL</div>
+            <h3>SkyLends Investments</h3>
+            <p>
+              A lending management platform designed to organise
+              loan applications, approvals and repayment operations.
+            </p>
+            <a href="https://skylends.onrender.com" target="_blank" rel="noopener">
+              Explore Platform <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- LUO HEALTHY CENTRE -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/luo.jpeg" alt="Luo Healthy Centre Logo">
+            </div>
+            <span class="project-category">HEALTH & WELLNESS</span>
+            <span class="project-number">04</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">BUSINESS WEBSITE</div>
+            <h3>Luo Healthy Centre</h3>
+            <p>
+              A modern wellness website presenting services,
+              business information and convenient WhatsApp enquiries.
+            </p>
+            <a href="https://luo-raeg.onrender.com" target="_blank" rel="noopener">
+              Visit Website <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- SERENE MINING -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/logo.png" alt="Serene Mining and Maintenance Logo">
+            </div>
+            <span class="project-category">INDUSTRIAL WEBSITE</span>
+            <span class="project-number">05</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">WEB DESIGN · DEVELOPMENT</div>
+            <h3>Serene Mining & Maintenance</h3>
+            <p>
+              A corporate website presenting industrial,
+              mining and maintenance services.
+            </p>
+            <a href="https://serene-thch.onrender.com" target="_blank" rel="noopener">
+              Visit Website <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- SAMK GUTTERS -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/samk.png" alt="SAMK Gutters Logo">
+            </div>
+            <span class="project-category">SERVICES WEBSITE</span>
+            <span class="project-number">06</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">BUSINESS WEBSITE</div>
+            <h3>SAMK Gutters</h3>
+            <p>
+              A business website covering gutter installations,
+              waterproofing, roof repairs and steel structures.
+            </p>
+            <a href="https://samk.onrender.com" target="_blank" rel="noopener">
+              Visit Website <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- APR GROUP -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/apr.jpg" alt="APR Group Africa Logo">
+            </div>
+            <span class="project-category">CORPORATE WEBSITE</span>
+            <span class="project-number">07</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">CORPORATE WEB DEVELOPMENT</div>
+            <h3>APR Group Africa</h3>
+            <p>
+              A digital platform for an organisation operating
+              across media, marketing and talent recruitment.
+            </p>
+            <a href="https://aprgroupafrica.co.za" target="_blank" rel="noopener">
+              Visit Website <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- NINE 0 NINE -->
+        <article class="advanced-project-card reveal">
+          <div class="project-visual">
+            <div class="project-logo-box">
+              <img src="assets/logos/nine.png" alt="NINE-0-NINE Safety Logo">
+            </div>
+            <span class="project-category">PRODUCT SHOWCASE</span>
+            <span class="project-number">08</span>
+          </div>
+
+          <div class="advanced-project-info">
+            <div class="project-tech">PRODUCT WEBSITE</div>
+            <h3>NINE-0-NINE Safety</h3>
+            <p>
+              A product showcase concept featuring safety products,
+              product galleries and customer contact pathways.
+            </p>
+            <a href="https://nine09-safety.onrender.com" target="_blank" rel="noopener">
+              Visit Website <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="portfolio-footer reveal">
+        <span>DESIGNED WITH PURPOSE. ENGINEERED FOR GROWTH.</span>
+        <a href="#contact">Start Your Project ↗</a>
+      </div>
+
+    </section>
+
+
+
+    <section class="section wrap" id="demos">
+
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">04 / INTERACTIVE EXPERIENCES</div>
+          <h2>Explore our demos.<br>
+            <span class="dim">Experience what's possible.</span>
+          </h2>
+        </div>
+
+        <p>
+          Discover interactive demonstrations of digital platforms,
+          intelligent systems and modern business solutions.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+
+        <!-- CI VOYAGE -->
+        <article class="demo-card reveal">
+          <div class="demo-preview ci-voyage-preview">
+
+            <div class="demo-browser">
+              <div class="demo-browser-bar">
+                <span></span><span></span><span></span>
+                <small>CI VOYAGE / PASSENGER</small>
+              </div>
+
+              <div class="ci-preview-content">
+                <div class="ci-preview-brand">
+                  <strong>CI VOYAGE</strong>
+                  <span>MOBILITY WITHOUT BORDERS</span>
+                </div>
+
+                <div class="ci-preview-heading">
+                  <small>YOUR NEXT JOURNEY?</small>
+                  <h3>Every journey<br>brings us closer.</h3>
+                  <p>Travel. Discover. Connect.</p>
+                </div>
+
+                <div class="ci-preview-search">
+                  <div>
+                    <small>FROM</small>
+                    <strong>Johannesburg</strong>
+                  </div>
+                  <span>→</span>
+                  <div>
+                    <small>DESTINATION</small>
+                    <strong>Cape Town</strong>
+                  </div>
+                </div>
+
+                <div class="ci-preview-button">
+                  Explore journeys ↗
+                </div>
+              </div>
+            </div>
+
+            <span class="demo-live-badge">
+              <i></i> INTERACTIVE DEMO
+            </span>
+          </div>
+
+          <div class="demo-info">
+            <div class="demo-category">TRAVEL TECHNOLOGY · WEB APPLICATION</div>
+
+            <h3>CI Voyage</h3>
+
+            <p>
+              A passenger mobility ecosystem featuring travel
+              bookings, ticket management, parcel services,
+              popular routes and travel partner benefits.
+            </p>
+
+            <div class="demo-tags">
+              <span>Passenger Portal</span>
+              <span>Booking System</span>
+              <span>Travel Technology</span>
+            </div>
+
+            <a href="https://ci-voyage-jg91.onrender.com" target="_blank" rel="noopener" class="demo-explore">
+              Explore Demo <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+
+        <!-- AI BUSINESS ASSISTANT -->
+        <article class="demo-card reveal">
+          <div class="demo-preview ai-preview">
+
+            <div class="ai-orbit">
+              <div class="ai-orbit-ring"></div>
+              <div class="ai-core">AI</div>
+            </div>
+
+            <div class="ai-floating-label label-one">
+              AI INTEGRATION
+            </div>
+
+            <div class="ai-floating-label label-two">
+              INTELLIGENT AUTOMATION
+            </div>
+
+            <span class="demo-live-badge">
+              <i></i> CONCEPT DEMO
+            </span>
+          </div>
+
+          <div class="demo-info">
+            <div class="demo-category">ARTIFICIAL INTELLIGENCE</div>
+
+            <h3>AI Business Assistant</h3>
+
+            <p>
+              Experience how intelligent assistants can help
+              businesses access information, understand data
+              and simplify everyday operations.
+            </p>
+
+            <div class="demo-tags">
+              <span>AI Assistant</span>
+              <span>NLP</span>
+              <span>Automation</span>
+            </div>
+
+            <a href="#contact" class="demo-explore">
+              Request a Demo <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+
+        <div class="demo-bottom reveal">
+          <div>
+            <span>HAVE AN IDEA?</span>
+            <h3>Let's turn your idea into an experience.</h3>
+          </div>
+
+          <a href="#contact">Build Something With Us ↗</a>
+        </div>
+
+    </section>
+
+
+    <section class="section pricing-section" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">04 / PRICING & PACKAGES</div>
+            <h2>Choose your starting<br><span class="dim">point. Scale from there.</span></h2>
+          </div>
+          <p>These are the guide prices and package inclusions from our current service information. Final pricing is
+            confirmed in a written quotation after requirements are reviewed.</p>
+        </div>
+        <div class="price-tabs reveal" role="tablist" aria-label="Pricing categories"><button class="price-tab active"
+            data-tab="web-prices" role="tab" aria-selected="true">Website & software</button><button class="price-tab"
+            data-tab="bundles" role="tab" aria-selected="false">Business packages</button><button class="price-tab"
+            data-tab="cloud-prices" role="tab" aria-selected="false">Hosting & cloud</button></div>
+        <div class="price-panel active" id="web-prices">
+          <div class="price-grid">
+            <article class="price-card"><small>01 / AI WEBSITE</small>
+              <h3>AI-powered website</h3>
+              <div class="range">R10,000 – R12,000</div>
+              <p>Smart website experiences with AI features, from a chatbot to advanced personalisation and
+                integrations.</p>
+              <ul>
+                <li><b>R10,000</b> — Basic AI features, smart chatbot, standard design and essential pages.</li>
+                <li><b>R11,000</b> — Advanced personalisation, smart search and enhanced UI/UX.</li>
+                <li><b>R12,000</b> — Full AI integration, analytics, recommendations and automation.</li>
+              </ul><a href="#contact" class="quote-link" data-service="AI-powered website">Request a quote ↗</a>
+            </article>
+            <article class="price-card"><small>02 / WEB APPLICATION</small>
+              <h3>Web application</h3>
+              <div class="range">R8,000 – R10,000</div>
+              <p>Custom browser-based software designed around your business requirements.</p>
+              <ul>
+                <li><b>R8,000</b> — Essential features, standard UI and core functionality.</li>
+                <li><b>R9,000</b> — Authentication, database integration and improved UI/UX.</li>
+                <li><b>R10,000</b> — Custom features, API integrations, stronger security and scalability support.</li>
+              </ul><a href="#contact" class="quote-link" data-service="Web application">Request a quote ↗</a>
+            </article>
+            <article class="price-card"><small>03 / E-COMMERCE</small>
+              <h3>E-commerce website</h3>
+              <div class="range">R6,500 – R9,000</div>
+              <p>An online store with product browsing, order flows and optional payment integrations.</p>
+              <ul>
+                <li><b>R6,500</b> — Basic store, limited products, standard design and essential checkout.</li>
+                <li><b>R7,500</b> — Medium store, improved UI/UX, payment gateway integration and product tools.</li>
+                <li><b>R9,000</b> — Advanced store, multiple payment methods, inventory and enhanced security.</li>
+              </ul><a href="#contact" class="quote-link" data-service="E-commerce website">Request a quote ↗</a>
+            </article>
+            <article class="price-card"><small>04 / CONTENT WEBSITE</small>
+              <h3>Content website</h3>
+              <div class="range">R5,000 – R7,500</div>
+              <p>A structured platform for sharing information, articles, updates and resources.</p>
+              <ul>
+                <li><b>R5,000</b> — Basic design, essential pages and simple content structure.</li>
+                <li><b>R6,500</b> — Enhanced design, improved SEO setup and performance optimisation.</li>
+                <li><b>R7,500</b> — Custom sections, enhanced SEO and scalability support.</li>
+              </ul><a href="#contact" class="quote-link" data-service="Content website">Request a quote ↗</a>
+            </article>
+            <article class="price-card"><small>05 / PERSONAL BRAND</small>
+              <h3>Personal brand website</h3>
+              <div class="range">R4,000 – R6,000</div>
+              <p>A professional online home for an individual, portfolio, achievements and story.</p>
+              <ul>
+                <li>Unique personal identity design</li>
+                <li>Professional portfolio showcase</li>
+                <li>About, story and experience sections</li>
+                <li>SEO foundations and social links</li>
+                <li>Responsive layouts and contact options</li>
+              </ul><a href="#contact" class="quote-link" data-service="Personal brand website">Request a quote ↗</a>
+            </article>
+            <article class="price-card"><small>06 / COMPANY WEBSITE</small>
+              <h3>Company website</h3>
+              <div class="range">R3,000 – R4,500</div>
+              <p>A professional business website that presents your services, mission and contact details.</p>
+              <ul>
+                <li><b>R3,000</b> — Essential pages, clean layout and standard branding.</li>
+                <li><b>R3,800</b> — Enhanced layout, improved user experience and contact form.</li>
+                <li><b>R4,500</b> — Custom styling, responsive optimisation and basic SEO.</li>
+              </ul><a href="#contact" class="quote-link" data-service="Company website">Request a quote ↗</a>
+            </article>
+          </div>
+        </div>
+        <div class="price-panel" id="bundles" hidden>
+          <div class="bundle-grid">
+            <article class="bundle-card"><span>PACKAGE 01</span>
+              <h3>Premium</h3>
+              <p class="bundle-sub">For businesses that want a complete launch package.</p>
+              <ul>
+                <li>Website development</li>
+                <li>Logo design</li>
+                <li>SEO optimisation</li>
+                <li>10 advertising posters</li>
+                <li>Social media setup</li>
+                <li>Chatbot installation</li>
+                <li>Contact form + WhatsApp button</li>
+              </ul><a class="btn primary full" href="#contact" data-service="Premium business package">Get started ↗</a>
+            </article>
+            <article class="bundle-card"><span>PACKAGE 02</span>
+              <h3>Professional</h3>
+              <p class="bundle-sub">For growing businesses building a stronger presence.</p>
+              <ul>
+                <li>Website development</li>
+                <li>Logo design</li>
+                <li>SEO optimisation</li>
+                <li>6 advertising posters</li>
+                <li>Social media setup</li>
+                <li>Hosting setup</li>
+                <li>Contact form</li>
+              </ul><a class="btn outline full" href="#contact" data-service="Professional business package">Choose
+                package ↗</a>
+            </article>
+            <article class="bundle-card"><span>PACKAGE 03</span>
+              <h3>Standard</h3>
+              <p class="bundle-sub">A practical starting point for small businesses.</p>
+              <ul>
+                <li>Website development</li>
+                <li>Logo design</li>
+                <li>Contact details page</li>
+                <li>Hosting setup</li>
+                <li>2 advertising posters</li>
+                <li>Mobile-friendly design</li>
+              </ul><a class="btn outline full" href="#contact" data-service="Standard business package">Select package
+                ↗</a>
+            </article>
+          </div>
+          <p class="pricing-disclaimer">Bundle package prices were not specified in the supplied pricing information.
+            Contact us for a quote.</p>
+        </div>
+        <div class="price-panel" id="cloud-prices" hidden>
+          <div class="cloud-grid">
+            <article><span>01</span>
+              <h3>Premium managed cloud</h3>
+              <p>Fully managed, high-performance cloud hosting with a focus on security, speed and support.</p><a
+                href="#contact" data-service="Premium managed cloud">Ask for pricing ↗</a>
+            </article>
+            <article><span>02</span>
+              <h3>Advanced managed cloud</h3>
+              <p>Managed cloud hosting for stronger performance, security and operational needs.</p><a href="#contact"
+                data-service="Advanced managed cloud">Ask for pricing ↗</a>
+            </article>
+            <article><span>03</span>
+              <h3>Standard managed cloud</h3>
+              <p>Reliable hosting with essential support and performance provisions.</p><a href="#contact"
+                data-service="Standard managed cloud">Ask for pricing ↗</a>
+            </article>
+            <article><span>04</span>
+              <h3>Basic managed cloud</h3>
+              <p>An affordable managed option covering core hosting and maintenance needs.</p><a href="#contact"
+                data-service="Basic managed cloud">Ask for pricing ↗</a>
+            </article>
+            <article><span>05</span>
+              <h3>Shared hosting</h3>
+              <p>Budget-conscious hosting where multiple websites share server resources.</p><a href="#contact"
+                data-service="Shared hosting">Ask for pricing ↗</a>
+            </article>
+            <article><span>06</span>
+              <h3>DevOps & deployment</h3>
+              <p>CI/CD, Docker, cloud deployment and release workflow support scoped to your application.</p><a
+                href="#contact" data-service="DevOps and deployment">Ask for pricing ↗</a>
+            </article>
+          </div>
+        </div>
+        <p class="pricing-note"><b>Pricing note:</b> All displayed prices are in South African rand (ZAR). Hosting,
+          domain renewals, third-party subscriptions, payment-provider fees and ongoing maintenance may be quoted
+          separately. DevOps and cloud work is scoped individually.</p>
+      </div>
+    </section>
+
+    <section class="payment-section" id="payments">
+      <div class="wrap">
+        <div class="payment-layout">
+          <div class="payment-intro reveal">
+            <div class="eyebrow">05 / PROJECT PAYMENTS</div>
+            <h2>Clear scope.<br><em>Clear payments.</em></h2>
+            <p class="body-copy">Every project starts with a clear discussion, a written quotation and agreed payment
+              terms. Once the scope is approved, you can pay by bank transfer using the details provided here.</p>
+            <a href="#contact" class="btn primary">Request a quotation <b>↗</b></a>
+            <div class="payment-security">
+              <span aria-hidden="true">✳</span>
+              <div>
+                <strong>Payment made simple</strong>
+                <small>Please confirm the account details on your invoice before making a transfer.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="fnb-card reveal">
+            <div class="fnb-card-top">
+              <div>
+                <span class="bank-label">BANKING INFORMATION</span>
+                <h3>Bank transfer</h3>
+              </div>
+
+              <div class="fnb-brand-mark">
+                <img src="assets/fnb-logo.webp" alt="FNB First National Bank">
+              </div>
+
+            </div>
+            <div class="bank-divider"></div>
+            <div class="bank-details">
+              <div class="bank-row"><span>Account holder</span><strong>SKIES ALTAIR TECHNOLOGIES</strong></div>
+              <div class="bank-row"><span>Bank</span><strong>First National Bank (FNB)</strong></div>
+              <div class="bank-row"><span>Account type</span><strong>BUSSINESS</strong></div>
+              <div class="bank-row copy-row">
+                <div><span>Account number</span><strong id="fnbAccount">7273 2388 2913 1384</strong></div>
+                <button type="button" data-copy-bank="fnbAccount">Copy</button>
+              </div>
+              <div class="bank-row copy-row">
+                <div><span>Branch code</span><strong id="fnbBranch">DSMN-321</strong></div>
+                <button type="button" data-copy-bank="fnbBranch">Copy</button>
+              </div>
+              <div class="bank-row"><span>SWIFT code (if required)</span><strong>2178412</strong></div>
+            </div>
+            <div class="payment-reference">
+              <span>PAYMENT REFERENCE</span>
+              <strong>Client name / Invoice number</strong>
+              <small>Use the invoice number as your payment reference so your payment can be identified.</small>
+            </div>
+            <div class="bank-footer"><span>SKIES ALTAIR TECHNOLOGIES</span><span>WHERE INTELLIGENCE MEETS DESIGN.</span>
+            </div>
+            <p class="bank-copy-status" id="bankCopyStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="payment-process reveal">
+          <div class="payment-process-heading">
+            <div class="eyebrow">HOW IT WORKS</div>
+            <h3>Simple. Transparent. Professional.</h3>
+          </div>
+          <div class="payment-steps">
+            <div><b>01</b><strong>Share your requirements</strong>
+              <p>Tell us about your business, goals and project requirements.</p>
+            </div>
+            <div><b>02</b><strong>Receive a proposal</strong>
+              <p>We confirm the project scope, quotation and payment milestones.</p>
+            </div>
+            <div><b>03</b><strong>Make your payment</strong>
+              <p>Pay using the banking details and reference shown on your invoice.</p>
+            </div>
+            <div><b>04</b><strong>Development begins</strong>
+              <p>Work starts according to the approved scope and agreed schedule.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <div class="about-layout">
+        <div class="about-art reveal">
+          <div class="about-halo"></div>
+          <div class="about-monogram">
+            <div class="about-logo-circle">
+              <img src="assets/Skies_Altair_LOGO.webp" alt="Skies Altair Technologies" class="about-company-logo">
+            </div>
+          </div>
+
+          <small>WHERE INTELLIGENCE MEETS DESIGN</small>
+        </div>
+
+        <div class="about-copy reveal">
+          <div class="eyebrow">06 / WHO WE ARE</div>
+          <h2>We see technology<br>as a <em>possibility.</em></h2>
+          <p>Skies Altair Technologies is a technology and creative solutions company focused on making digital
+            work
+            more useful, capable and accessible.</p>
+          <p>We bring software engineering and design together to create websites, applications and intelligent
+            systems
+            that solve real business problems. Our work spans web development, AI integration, DevOps, cloud
+            solutions
+            and digital creative services.</p>
+          <div class="value-list"><span><b>01</b> Thoughtful design</span><span><b>02</b> Practical
+              innovation</span><span><b>03</b> Reliable engineering</span><span><b>04</b> Growth-minded
+              delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-layout">
+        <div class="contact-copy reveal">
+          <div class="eyebrow">07 / LET'S BUILD WHAT'S NEXT</div>
+          <h2>Your idea.<br>Our <em>engineering.</em></h2>
+          <p>Tell us what you are working on. Whether it is a website, a custom platform, an AI idea or a DevOps
+            challenge, we would love to hear about it.</p>
+          <div class="direct-contact"><small>EMAIL THE TEAM</small><a
+              href="mailto:info@skiesaltair.com">info@skiestech.com
+              ↗</a><a href="mailto:prince@skiesaltair.com">prince@skiestech.com ↗</a><small
+              class="whatsapp-label">WHATSAPP</small><a
+              href="https://wa.me/27743311202?text=Hello%20Skies%20Altair%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank" rel="noopener">+27 74 331 1202 ↗</a></div>
+        </div>
+
+        <form class="contact-form reveal" id="projectForm" action="https://formsubmit.co/info@skiestech.com"
+          method="POST">
+
+          <input type="hidden" name="_subject" value="New Project Enquiry - Skies Altair Technologies">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="true">
+
+          <div class="form-top">
+            <span>PROJECT ENQUIRY / 001</span>
+            <span class="online">
+              <i></i> OPEN TO ENQUIRIES
+            </span>
+          </div>
+
+          <label>
+            Your name
+            <input name="name" autocomplete="name" required placeholder="Your full name">
+          </label>
+
+          <label>
+            Email address
+            <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+          </label>
+
+          <label>
+            Company (optional)
+            <input name="company" autocomplete="organization" placeholder="Your business name">
+          </label>
+
+          <label>
+            What can we help with?
+            <select name="service" id="serviceSelect" required>
+              <option value="" selected disabled>Choose a service</option>
+              <option>Website development</option>
+              <option>Web applications and software</option>
+              <option>AI and automation</option>
+              <option>DevOps and cloud engineering</option>
+              <option>Hosting and cloud solutions</option>
+              <option>Branding and creative design</option>
+              <option>Business package</option>
+              <option>Something else</option>
+            </select>
+          </label>
+
+          <label>
+            Project details
+            <textarea name="details" rows="4"
+              placeholder="Tell us about your idea, goals, features and timeline..."></textarea>
+          </label>
+
+          <button class="btn primary full" type="submit">
+            Send my enquiry <b>↗</b>
+          </button>
+
+          <p class="form-note" id="formNote">
+            Your enquiry will be securely submitted to the Skies Altair Technologies team.
+            We look forward to working with you.
+          </p>
+
+        </form>
+
+
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-main"><a class="brand" href="#top"><img src="assets/Skies_Altair_LOGO.webp"
+          alt=""><span>SKIES ALTAIR<small>TECHNOLOGIES</small></span></a>
+      <p>Where Intelligence Meets Design.</p>
+      <div class="footer-nav"><a href="#services">Services</a><a href="#work">Projects</a><a
+          href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
     </div>
+    <div class="wrap footer-bottom"><span>© <span id="year"></span> Skies Altair Technologies. All rights
+        reserved.</span><span>ENGINEERED FOR WHAT'S NEXT <b>✳</b></span></div>
+  </footer>
 
-    <!-- Grid Overlay -->
-    <div class="grid-overlay"></div>
-
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Header -->
-        <div class="header" id="mainHeader">
-            <div class="logo">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#00f0ff" />
-                            <stop offset="100%" style="stop-color:#ff00d4" />
-                        </linearGradient>
-                    </defs>
-                    <polygon points="50,5 95,30 95,70 50,95 5,70 5,30" fill="none" stroke="url(#logoGradient)"
-                        stroke-width="2" />
-                    <polygon points="50,20 80,37 80,63 50,80 20,63 20,37" fill="none" stroke="url(#logoGradient)"
-                        stroke-width="1.5" opacity="0.6" />
-                    <circle cx="50" cy="50" r="12" fill="url(#logoGradient)" opacity="0.3" />
-                    <circle cx="50" cy="50" r="6" fill="url(#logoGradient)" />
-                </svg>
-            </div>
-            <h1 class="brand-name">Skies Altair Technologies</h1>
-            <p class="tagline">Where Intelligence Meets Design.</p>
+  <div class="service-modal" id="serviceModal" aria-hidden="true">
+    <div class="service-modal-backdrop" data-close-service></div>
+    <section class="service-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle"
+      aria-describedby="serviceModalIntro" tabindex="-1">
+      <div class="service-modal-top">
+        <div>
+          <span class="eyebrow" id="serviceModalEyebrow">SERVICE / OVERVIEW</span>
+          <h2 id="serviceModalTitle">Explore this service</h2>
+          <p id="serviceModalIntro">Explore examples, possibilities and how this service can help your business.</p>
         </div>
-
-        <!-- Menu Grid -->
-        <div class="menu-grid" id="menuGrid">
-            <div class="menu-item initial-load" data-section="gallery">
-                <div class="menu-badge">P</div>
-                <div class="menu-title">Our Packages</div>
-            </div>
-            <div class="menu-item initial-load" data-section="services">
-                <div class="menu-badge">SV</div>
-                <div class="menu-title">Services</div>
-            </div>
-            <div class="menu-item initial-load" data-section="testimonials">
-                <div class="menu-badge">G</div>
-                <div class="menu-title">Our Goal</div>
-            </div>
-            <div class="menu-item initial-load" data-section="about">
-                <div class="menu-badge">PJ</div>
-                <div class="menu-title">Our Projects</div>
-            </div>
-            <div class="menu-item initial-load" data-section="contact">
-                <div class="menu-badge">CT</div>
-                <div class="menu-title">Contact</div>
-            </div>
-            <div class="menu-item initial-load" data-section="introduction">
-                <div class="menu-badge">P</div>
-                <div class="menu-title">Prices</div>
-            </div>
+        <button class="service-modal-close" type="button" aria-label="Close service details"
+          data-close-service>×</button>
+      </div>
+      <div class="service-modal-content">
+        <div class="service-gallery">
+          <div class="service-main-image-wrap">
+            <img id="serviceMainImage" src="" alt="">
+            <span class="service-image-count" id="serviceImageCount">01 / 05</span>
+          </div>
+          <div class="service-thumbnails" id="serviceThumbnails" aria-label="Service image gallery"></div>
         </div>
+        <aside class="service-explanation">
+          <span class="service-explanation-label">WHAT YOU'RE LOOKING AT</span>
+          <h3 id="serviceImageTitle">A closer look</h3>
+          <p id="serviceImageDescription"></p>
+          <div class="service-benefit">
+            <span>HOW IT HELPS</span>
+            <p id="serviceImageBenefit"></p>
+          </div>
+          <div class="service-gallery-hint">Select any of the five visuals to explore another example.</div>
+          <a class="btn primary service-modal-cta" id="serviceModalCta" href="#contact">Discuss this service
+            <b>↗</b></a>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+
+  <script src="script.js"></script>
+
+  <script>
+    document.querySelectorAll("[data-copy-bank]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const element = document.getElementById(button.dataset.copyBank);
+        const status = document.getElementById("bankCopyStatus");
+        const value = element ? element.textContent.trim() : "";
+        if (!value || value.startsWith("YOUR ")) {
+          status.textContent = "Add your real banking details before using the copy buttons.";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(value);
+          const original = button.textContent;
+          button.textContent = "Copied ✓";
+          status.textContent = "Bank detail copied.";
+          window.setTimeout(() => { button.textContent = original; }, 1600);
+        } catch (error) {
+          status.textContent = "Copy unavailable. Please select and copy the detail manually.";
+        }
+      });
+    });
+  </script>
 
-        <!-- Content Sections -->
-        <div id="contentArea">
-            <!-- Introduction Section -->
-            <div class="content-section" id="introduction">
-                <div class="section-header-small">
-                    <div class="small-logo">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="smallLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#00f0ff" />
-                                    <stop offset="100%" style="stop-color:#ff00d4" />
-                                </linearGradient>
-                            </defs>
-                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none"
-                                stroke="url(#smallLogoGrad)" stroke-width="3" />
-                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad)" />
-                        </svg>
-                    </div>
-                    <div class="small-brand">
-                        <h3>Skies Altair Technology</h3>
-                        <p>Where Intelligence Meets Design.</p>
-                    </div>
-                </div>
-                <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
-
-                <!-- Hero Banner -->
-
-                <br>
-                <!-- Metrics Strip -->
-                <div class="intro-metrics">
-                    <div class="metric-item">
-                        <span class="metric-value" data-target="200 ">0</span>
-                        <span class="metric-label">Projects Delivered</span>
-                    </div>
-                    <div class="metric-divider"></div>
-                    <div class="metric-item">
-                        <span class="metric-value" data-target="98">0</span>
-                        <span class="metric-suffix">%</span>
-                        <span class="metric-label">Client Retention</span>
-                    </div>
-                    <div class="metric-divider"></div>
-                    <div class="metric-item">
-                        <span class="metric-value" data-target="3">0</span>
-                        <span class="metric-label">Skies Main Projects</span>
-                    </div>
-                    <div class="metric-divider"></div>
-                    <div class="metric-item">
-                        <span class="metric-value">24/7</span>
-                        <span class="metric-label">Global Support</span>
-                    </div>
-                </div>
-
-                <!-- Core Values -->
-                <div class="intro-values">
-                    <div class="value-card">
-                        <div class="value-number">01</div>
-                        <h3>AI-Powered Website</h3>
-                        <p>
-                            R10,000: Basic AI features such as a smart chatbot, standard design, and essential pages
-                            <br>
-                            R11,000: Advanced personalization, smart search, and enhanced UI/UX design <br>
-                            R12,000: Full AI integration including analytics, recommendations, custom AI training, and
-                            automation <br> <br>
-
-                            This pricing ensures scalability, performance, and long-term value while delivering a
-                            modern, intelligent website tailored to your business needs.
-                        </p>
-                    </div>
-                    <div class="value-card">
-                        <div class="value-number">02</div>
-                        <h3>Web Application</h3>
-                        <p>
-                            R8,000: Basic web application with essential features, standard UI design, and core
-                            functionality <br>
-                            R9,000: Enhanced functionality including user authentication, database integration, and
-                            improved UI/UX <br>
-                            R10,000: Advanced web application with custom features, API integrations, higher security,
-                            and scalability support <br> <br>
-
-                            This pricing reflects development time, technical expertise, security implementation, and
-                            long-term maintainability, ensuring your web application is reliable, efficient, and ready
-                            to grow with your business. </p>
-                    </div>
-                    <div class="value-card">
-                        <div class="value-number">03</div>
-                        <h3>E-Commerce Website</h3>
-                        <p>Pricing: R6,500 – R9,000 <br>
-
-                            The cost of an e-commerce website varies depending on the number of products, level of
-                            customization, and advanced functionality required. Our pricing ranges from R6,500 to R9,000
-                            to accommodate businesses of different sizes and needs. <br>
-
-                            R6,500: Basic e-commerce website with limited products, standard design, and essential
-                            checkout features <br>
-
-                            R7,500: Medium-sized store with improved UI/UX, payment gateway integration, and product
-                            management tools <br>
-
-                            R9,000: Advanced e-commerce platform with custom design, multiple payment methods, inventory
-                            management, and enhanced security <br> <br>
-
-                            The price difference reflects product volume, payment integrations, security requirements,
-                            and customization level, ensuring a reliable, scalable, and user-friendly online store
-                            tailored to your business goals. </p>
-                    </div>
-
-                    <div class="value-card">
-                        <div class="value-number">04</div>
-                        <h3>Content Website</h3>
-                        <p>Pricing: R5,000 – R7,500
-
-                            The price of a content website varies based on the number of pages, level of design
-                            customization, and SEO optimization required. Our pricing ranges from R5,000 to R7,500 to
-                            provide flexible options for different content needs and budgets. <br>
-
-                            R5,000: Basic content website with a standard design, essential pages, and simple content
-                            structure <br>
-                            R6,500: Enhanced design with improved SEO setup, better layout customization, and
-                            performance optimization <br>
-                            R7,500: Advanced content website with custom design, multiple content sections, enhanced
-                            SEO, and scalability support <br> <br>
-
-                            The price difference reflects content volume, SEO implementation, design complexity, and
-                            long-term maintainability, ensuring your website remains fast, engaging, and ready to grow
-                            with your audience. </p>
-                    </div>
-
-                    <div class="value-card">
-                        <div class="value-number">05</div>
-                        <h3>Personal Brand Website</h3>
-                        <p>Price Range: R4,000 – R6,000 <br> <br>
-
-                            The price depends on the complexity of the website, the number of pages or sections, custom
-                            design elements, portfolio integration, SEO optimization, and social media or contact system
-                            integration. Simple personal brand websites with standard templates fall at the lower end,
-                            while fully customized, interactive websites with advanced features are priced higher. <br>
-                            <br>
-
-                        <h4>Key Features of Our Personal Brand Websites</h4> <br>
-
-                        <p> Unique Personal Identity Design – Custom layouts that reflect your personality and brand
-                            <br>
-                            Professional Portfolio Showcase – Display your work, achievements, and experience <br>
-                            Strong About & Story Section – Clearly communicate who you are and what you do <br>
-                            SEO & Online Visibility Optimized – Helps people find you easily online
-                            Mobile-Responsive & Fast – Looks great and performs well on all devices <br>
-                            Contact & Social Media Integration – Makes it easy for people to connect with you
-                        </p>
-                        </p>
-                    </div>
-
-                    <div class="value-card">
-                        <div class="value-number">06</div>
-                        <h3>Company Website</h3>
-                        <p>Pricing: R3,000 – R4,500 <br> <br>
-
-                            The pricing of a company website depends on the level of design, content structure, and
-                            functionality required. Our company website packages range from R3,000 to R4,500, making
-                            them affordable while still maintaining professional quality. <br>
-
-                            R3,000: Basic company website with essential pages, clean layout, and standard branding <br>
-                            R3,800: Enhanced design with improved layout, better user experience, and contact form
-                            integration <br>
-                            R4,500: Fully polished company website with custom styling, responsive optimization, and
-                            basic SEO setup <br> <br>
-
-                            The price difference reflects the level of customization, number of pages, design quality,
-                            and optimization required to ensure the website effectively represents the business and
-                            supports its growth.</p>
-                    </div>
-                </div>
-
-                <!-- Tech Stack Preview -->
-
-                <div class="intro-tech">
-                    <p class="tech-label">
-                        <a href="https://wa.me/27743311202" target="_blank" class="whatsapp-link">
-                            Contat us on WhatsApp for a free consultation.
-                        </a>
-                    </p>
-                    <div class="tech-marquee">
-                        <div class="tech-track">
-                            <span class="tech-item">AI-Powered Website Development</span>
-                            <span class="tech-item">Web Application Development</span>
-                            <span class="tech-item">E-Commerce Website Development</span>
-                            <span class="tech-item">Corporate & Personal Website Development</span>
-                            <span class="tech-item">Managed Cloud Hosting Solutions</span>
-                            <span class="tech-item">Shared & Cloud Hosting</span>
-                            <span class="tech-item">Dedicated Server Solutions</span>
-                            <span class="tech-item">AI Chatbot & Automation Systems</span>
-                            <span class="tech-item">Contact & Lead Management Systems</span>
-                            <span class="tech-item">Social Media Integration</span>
-                            <span class="tech-item">Graphic & Creative Design</span>
-                            <span class="tech-item">Logo & Brand Identity Design</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Services Section -->
-            <div class="content-section" id="services">
-                <div class="section-header-small">
-                    <div class="small-logo">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="smallLogoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#00f0ff" />
-                                    <stop offset="100%" style="stop-color:#ff00d4" />
-                                </linearGradient>
-                            </defs>
-                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none"
-                                stroke="url(#smallLogoGrad2)" stroke-width="3" />
-                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad2)" />
-                        </svg>
-                    </div>
-                    <div class="small-brand">
-                        <h3>Skies Altair Technologies</h3>
-                        <p>Where Intelligence Meets Design.</p>
-                    </div>
-                </div>
-                <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
-
-                <div class="section-header">
-                    <h2 class="section-title">Our Services</h2>
-                    <p class="section-subtitle">Where Intelligence Meets Design.</p>
-                </div>
-
-                <div class="tabs-container">
-                    <div class="tab-buttons">
-                        <button class="tab-btn active" onclick="switchTab(this, 'development')">Website Development
-                            Services</button>
-                        <button class="tab-btn" onclick="switchTab(this, 'design')">Hosting & Cloud Solutions</button>
-                        <button class="tab-btn" onclick="switchTab(this, 'consulting')">AI & Website
-                            Integrations</button>
-                        <button class="tab-btn" onclick="switchTab(this, 'support')">Branding & Creative Design</button>
-                    </div>
-
-                    <div class="tab-content">
-                        <div class="tab-pane active" id="development">
-                            <div class="services-list">
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/web.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Landing Page Website</h4>
-                                        <p>A single-page website designed to promote a specific product, service, or
-                                            campaign and drive conversions.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/web2.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Company Website</h4>
-                                        <p>A business website that presents your services, mission, and contact details
-                                            professionally.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/web3.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Personal Brand Website</h4>
-                                        <p>A professional site designed to showcase your skills, achievements, and
-                                            personal identity online.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/web4.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Content Website</h4>
-                                        <p>A website focused on sharing valuable information such as blogs, news, or
-                                            educational content.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/web5.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>E-Commerce Website</h4>
-                                        <p>An online store where customers can browse products and make secure
-                                            purchases.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/web6.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Web Application</h4>
-                                        <p>An interactive online system that allows users to perform specific tasks
-                                            directly through a browser.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/graphic.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>AI-Powered Website</h4>
-                                        <p>A smart website integrated with artificial intelligence to automate tasks and
-                                            enhance user experience.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <!--host-->
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane" id="design">
-                        <div class="services-list">
-
-                            <div class="service-row">
-                                <div class="service-row-icon">
-                                    <img src="images/host1.avif" alt="AI Development">
-                                </div>
-                                <div class="service-row-content">
-                                    <h4>Premium Managed Cloud</h4>
-                                    <p>A fully managed, high-performance cloud solution with maximum security, speed,
-                                        and priority support.</p>
-                                </div>
-                                <div class="service-row-arrow">→</div>
-                            </div>
-
-                            <div class="service-row">
-                                <div class="service-row-icon">
-                                    <img src="images/host2.avif" alt="AI Development">
-                                </div>
-                                <div class="service-row-content">
-                                    <h4>Advanced Managed Cloud</h4>
-                                    <p>A powerful managed cloud service offering strong performance, security, and
-                                        regular maintenance.</p>
-                                </div>
-                                <div class="service-row-arrow">→</div>
-                            </div>
-
-                            <div class="service-row">
-                                <div class="service-row-icon">
-                                    <img src="images/host3.avif" alt="UX/UI Design">
-                                </div>
-                                <div class="service-row-content">
-                                    <h4>Standard Managed Cloud</h4>
-                                    <p>A reliable managed cloud hosting option with essential support and performance
-                                        features.</p>
-                                </div>
-                                <div class="service-row-arrow">→</div>
-                            </div>
-                            <div class="service-row">
-                                <div class="service-row-icon">
-                                    <img src="images/host4.avif" alt="Brand Identity">
-                                </div>
-                                <div class="service-row-content">
-                                    <h4>Basic Managed Cloud</h4>
-                                    <p>An affordable managed cloud solution covering core hosting and maintenance needs.
-                                    </p>
-                                </div>
-                                <div class="service-row-arrow">→</div>
-                            </div>
-
-                            <div class="service-row">
-                                <div class="service-row-icon">
-                                    <img src="images/host5.avif" alt="AI Development">
-                                </div>
-                                <div class="service-row-content">
-                                    <h4> Shared Hosting</h4>
-                                    <p>Budget-friendly hosting where multiple websites share the same server resources.
-                                    </p>
-                                </div>
-                                <div class="service-row-arrow">→</div>
-                            </div>
-
-                            <div class="service-row">
-                                <div class="service-row-icon">
-                                    <img src="images/host5.avif" alt="AI Development">
-                                </div>
-                                <div class="service-row-content">
-                                    <h4> Shared Hosting</h4>
-                                    <p>Budget-friendly hosting where multiple websites share the same server resources.
-                                    </p>
-                                </div>
-                                <div class="service-row-arrow">→</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="tab-content">
-                        <div class="tab-pane" id="consulting">
-                            <div class="services-list">
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai.avif" alt="Digital Strategy">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🤖 Smart Chatbot Integration</h4>
-                                        <p>We integrate intelligent chatbots that automatically respond to customer
-                                            questions on your website.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai2.avif" alt="Technology Audit">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🤖 AI Chat Assistant Setup</h4>
-                                        <p>Setup of an AI-powered assistant to handle customer support and improve
-                                            engagement.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai3.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🤖 Website Chat Automation</h4>
-                                        <p>Automated messaging system that responds instantly to visitor inquiries.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai4.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🤖 24/7 Customer Chat System</h4>
-                                        <p>A round-the-clock chat solution that keeps your business available anytime.
-                                        </p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai5.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>📩 Customer Contact Form Setup</h4>
-                                        <p>Professional contact forms that allow customers to easily reach your
-                                            business.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai6.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>📩 Lead Capture Form</h4>
-                                        <p>Forms designed to collect customer details for marketing and follow-ups.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai7.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>📩 Enquiry Form Integration</h4>
-                                        <p>Custom enquiry forms connected directly to your email or CRM system.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai8.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>📩 Website Contact System</h4>
-                                        <p>A complete communication system for managing website messages efficiently.
-                                        </p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai9.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🔗 Social Media Integration</h4>
-                                        <p>Connect your website directly to your social media platforms.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai10.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🔗 Social Platform Connectivity</h4>
-                                        <p>Seamless linking between your website and multiple social networks.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai3.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🔗 Social Links Setup</h4>
-                                        <p>Adding clickable social media icons to your website.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/ai4.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🔗 Website Social Media Linking</h4>
-                                        <p>Integrating social media buttons for easy sharing and engagement.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <!--add down here-->
-                            </div>
-                        </div>
-
-                        <div class="tab-pane" id="support">
-                            <div class="services-list">
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/dz1.avif" alt="24/7 Support">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🎨 Creative Graphic Design</h4>
-                                        <p>Custom-designed visuals that communicate your brand message clearly and
-                                            creatively.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/dz2.avif" alt="Training">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🎨 Brand Visual Design</h4>
-                                        <p>Professional visual identity elements that define and strengthen your brand
-                                            image.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/dz3.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🎨 Digital Graphics & Branding</h4>
-                                        <p>High-quality digital designs tailored for websites, social media, and
-                                            marketing campaigns.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/dz4.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>🎨 Professional Design Services</h4>
-                                        <p>Expert design solutions crafted to give your business a polished and modern
-                                            look.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/log.jpeg" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Logo Design</h4>
-                                        <p>A unique and memorable logo that represents your business identity.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/dz5.webp" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Advertising Posters</h4>
-                                        <p>(2–10 depending on package) – Eye-catching promotional posters designed to
-                                            attract attention and drive engagement.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-                                n
-                                <div class="service-row">
-                                    <div class="service-row-icon">
-                                        <img src="images/dz1.avif" alt="AI Development">
-                                    </div>
-                                    <div class="service-row-content">
-                                        <h4>Social Media Setup</h4>
-                                        <p>Professional creation and configuration of your business social media
-                                            profiles.</p>
-                                    </div>
-                                    <div class="service-row-arrow">→</div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Our Packages -->
-            <div class="content-section" id="gallery">
-                <div class="section-header-small">
-                    <div class="small-logo">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="smallLogoGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#00f0ff" />
-                                    <stop offset="100%" style="stop-color:#ff00d4" />
-                                </linearGradient>
-                            </defs>
-                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none"
-                                stroke="url(#smallLogoGrad3)" stroke-width="3" />
-                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad3)" />
-                        </svg>
-                    </div>
-                    <div class="small-brand">
-                        <h3>Skies Altair Technologies</h3>
-                        <p>Where Intelligence Meets Design.</p>
-                    </div>
-                </div>
-                <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
-
-                <div class="section-header">
-                    <h2 class="section-title">Our Packages</h2>
-                    <p class="section-subtitle">Explore our packages and find the perfect fit for your needs.</p>
-                </div>
-
-                <div class="filter-buttons">
-                    <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
-
-                </div>
-
-                <div class="packages-container">
-
-                    <!-- Premium Package -->
-                    <div class="package-card premium">
-                        <div class="package-title">🏆 Package 1 – Premium</div>
-                        <ul>
-                            <li>✔ Website Development</li>
-                            <li>✔ Logo Design</li>
-                            <li>✔ SEO Optimization</li>
-                            <li>✔ 10 Advertising Posters</li>
-                            <li>✔ Social Media Setup</li>
-                            <li>✔ Chatbot Installation</li>
-                            <li>✔ Contact Form + WhatsApp Button</li>
-                        </ul>
-                        <p class="package-description">
-                            👉 Best for businesses that want everything done professionally.
-                        </p>
-                        <a href="form.html" class="package-btn">Get Started</a>
-                    </div>
-
-                    <!-- Professional Package -->
-                    <div class="package-card">
-                        <div class="package-title">⭐ Package 2 – Professional</div>
-                        <ul>
-                            <li>✔ Website Development</li>
-                            <li>✔ Logo Design</li>
-                            <li>✔ SEO Optimization</li>
-                            <li>✔ 6 Advertising Posters</li>
-                            <li>✔ Social Media Setup</li>
-                            <li>✔ Hosting Setup</li>
-                            <li>✔ Contact Form</li>
-                        </ul>
-                        <p class="package-description">
-                            👉 Ideal for growing businesses that don’t need a chatbot yet.
-                        </p>
-                        <a href="form.html" class="package-btn">Choose Plan</a>
-                    </div>
-
-                    <!-- Standard Package -->
-                    <div class="package-card">
-                        <div class="package-title">🔹 Package 3 – Standard</div>
-                        <ul>
-                            <li>✔ Website Development</li>
-                            <li>✔ Logo Design</li>
-                            <li>✔ Contact Details Page</li>
-                            <li>✔ Hosting Setup</li>
-                            <li>✔ 2 Advertising Posters</li>
-                            <li>✔ Mobile-friendly Design</li>
-                        </ul>
-                        <p class="package-description">
-                            👉 Good for small businesses getting online.
-                        </p>
-                        <a href="form.html" class="package-btn">Select Plan</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Our story -->
-            <div class="content-section" id="testimonials">
-                <div class="section-header-small">
-                    <div class="small-logo">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="smallLogoGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#00f0ff" />
-                                    <stop offset="100%" style="stop-color:#ff00d4" />
-                                </linearGradient>
-                            </defs>
-                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none"
-                                stroke="url(#smallLogoGrad4)" stroke-width="3" />
-                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad4)" />
-                        </svg>
-                    </div>
-                    <div class="small-brand">
-                        <h3>Skies Altair Technologies</h3>
-                        <p>Where Intelligence Meets Design.</p>
-                    </div>
-                </div>
-                <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
-
-                <div class="section-header">
-                    <h2 class="section-title">Client Stories</h2>
-                    <p class="section-subtitle">What our clients say about us</p>
-                </div>
-
-                <div class="testimonials-grid">
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">Our clients are bold thinkers and action-takers who are not afraid
-                            to invest in their dreams. They come to us with strong ideas and big goals, looking for a
-                            digital presence that matches their ambition. We help turn their vision into powerful online
-                            platforms that reflect confidence, professionalism, and growth
-                        </p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="images/Skies_Altair_LOGO.png" alt="Client 1">
-                            </div>
-                            <div class="author-info">
-                                <h5>Visionary Entrepreneurs</h5>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">Our clients include small and medium-sized businesses that are
-                            expanding and looking to strengthen their online presence. Whether they need branding,
-                            automation, hosting, or a complete website solution, we provide structured and scalable
-                            services that support their continued growth and long-term success.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="images/Skies_Altair_LOGO.png" alt="Client 2">
-                            </div>
-                            <div class="author-info">
-                                <h5>Growing Businesses</h5>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">We collaborate with startups and innovators who are launching new
-                            products and services into the market. They rely on us to create modern, mobile-friendly,
-                            and results-driven digital platforms that help them attract customers, generate leads, and
-                            build credibility from day one.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="images/Skies_Altair_LOGO.png" alt="Client 3">
-                            </div>
-                            <div class="author-info">
-                                <h5>Startups & Innovators</h5>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <p class="testimonial-text">We also support established companies seeking to upgrade, modernize,
-                            or streamline their digital systems. From redesigning websites to integrating smart tools
-                            and automation, we help them maintain a strong, competitive edge while improving efficiency
-                            and customer experience.</p>
-                        <div class="testimonial-author">
-                            <div class="author-avatar">
-                                <img src="images/Skies_Altair_LOGO.png" alt="Client 4">
-                            </div>
-                            <div class="author-info">
-                                <h5>Established Companies</h5>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- Projects Section -->
-            <div class="content-section" id="about">
-                <div class="section-header-small">
-                    <div class="small-logo">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="smallLogoGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#00f0ff" />
-                                    <stop offset="100%" style="stop-color:#ff00d4" />
-                                </linearGradient>
-                            </defs>
-                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none"
-                                stroke="url(#smallLogoGrad5)" stroke-width="3" />
-                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad5)" />
-                        </svg>
-                    </div>
-                    <div class="small-brand">
-                        <h3>Skies Altair Technologies</h3>
-                        <p>Where Intelligence Meets Design.</p>
-                    </div>
-                </div>
-                <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
-
-                <div class="section-header">
-                    <h2 class="section-title">Our Projects</h2>
-                    <p class="section-subtitle">
-                        Some of the websites and applications we have designed.
-                    </p>
-                </div>
-
-                <div class="projects-grid">
-
-
-
-                    <!-- Project 1 -->
-                    <div class="project-card">
-
-                        <div class="project-content">
-
-                            <h3> SkyLends Investments</h3>
-
-                            <p>
-                                A full-stack lending platform developed using Python (Flask) for the backend, with a
-                                responsive and user-friendly frontend for managing loan applications.
-                            </p>
-
-                            <a href="https://skylends.onrender.com" target="_blank" class="project-btn">
-                                Visit Website →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="project-card">
-
-
-                        <div class="project-content">
-                            <h3>Luo Healthy Centre</h3>
-
-                            <p>
-                                Professional healthcare website for body scanning,
-                                wellness services and WhatsApp appointments.
-                            </p>
-
-                            <a href="https://luo-raeg.onrender.com" target="_blank" class="project-btn">
-                                Visit Website →
-                            </a>
-                        </div>
-                    </div>
-
-
-                    <!-- Project 3 -->
-                    <div class="project-card">
-
-                        <div class="project-content">
-
-                            <h3>Serene Mining</h3>
-
-                            <p>
-                                Mining and maintenance company website designed
-                                for industrial clients.
-                            </p>
-
-                            <a href="https://serene-thch.onrender.com" target="_blank" class="project-btn">
-                                Visit Website →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Project 4 -->
-                    <div class="project-card">
-
-                        <div class="project-content">
-
-                            <h3>SAMK Gutters</h3>
-
-                            <p>
-                                Reliable gutter installations, waterproofing, roof repairs and steel structures built to
-                                last.
-                            </p>
-
-                            <a href="https://samk.onrender.com" target="_blank" class="project-btn">
-                                Visit Website →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Project 5 -->
-                    <div class="project-card">
-
-                        <div class="project-content">
-
-                            <h3>APR Group Africa</h3>
-
-                            <p>
-                                Dynamic organization focused on elevating African enterprises through integrated media,
-                                marketing, and talent recruitment solutions
-                            </p>
-
-                            <a href="http://www.aprgroupafrica.co.za" target="_blank" class="project-btn">
-                                Visit Website →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Project 6 -->
-                    <div class="project-card">
-
-                        <div class="project-content">
-
-                            <h3>NINE-0-NINE</h3>
-
-                            <p>
-                                This is a basic demo website for a company that sells safety products, this showcasing
-                                their Gallary mainly and their products, it also has a contact form and for easy
-                                communication with the company.
-                            </p>
-
-                            <a href="https://nine09-safety.onrender.com" target="_blank" class="project-btn">
-                                Visit Demo website →
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-
-        <!-- Contact Section -->
-        <div class="content-section" id="contact">
-            <div class="section-header-small">
-                <div class="small-logo">
-                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="smallLogoGrad6" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" style="stop-color:#00f0ff" />
-                                <stop offset="100%" style="stop-color:#ff00d4" />
-                            </linearGradient>
-                        </defs>
-                        <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad6)"
-                            stroke-width="3" />
-                        <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad6)" />
-                    </svg>
-                </div>
-                <div class="small-brand">
-                    <h3>Skies Altair Technologies</h3>
-                    <p>Where Intelligence Meets Design.</p>
-                </div>
-            </div>
-            <button class="back-btn" onclick="backToMenu()">← Back to Menu</button>
-
-            <div class="section-header">
-                <h2 class="section-title">Get in Touch</h2>
-                <p class="section-subtitle">We’d love to hear from you! Fill out the form below and we’ll get back
-                    to you as soon as possible.</p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-form">
-                    <div class="form-group">
-                        <input type="text" placeholder="Your Name">
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="Your Email">
-                    </div>
-                    <div class="form-group">
-                        <input type="text" placeholder="Subject">
-                    </div>
-                    <div class="form-group">
-                        <textarea placeholder="Your Message"></textarea>
-                    </div>
-
-                    <a href="mailto:skiesaltairtechnologiesmain@hotmail.com?subject=Website Inquiry"
-                        class="submit-btn email-btn">
-                        ✉ Send Message
-                    </a>
-
-                </div>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-details">
-                            <h4>Location</h4>
-                            <p>SOho lofts fourways sandton South Africa</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <p>skiesaltairtechnologiesmain@hotmail.com </p>
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">📞</div>
-                        <div class="contact-details">
-                            <h4>Phone</h4>
-                            <p>+27 74 331 1202 </p>
-                        </div>
-                    </div>
-                    <!-- WhatsApp Button -->
-                    <a href="https://wa.me/27743311202?text=Hello%20Skies%20Altair%2C%20I%20would%20like%20to%20enquire%20about%20your%20services."
-                        target="_blank" class="whatsapp-contact-btn">
-
-                        <div class="contact-icon">🟢</div>
-                        <div class="contact-details">
-                            <h4>Chat on WhatsApp</h4>
-                            <p>Start Instant Conversation</p>
-                        </div>
-
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="footer" id="mainFooter">
-        <p>This website was designed by<a
-                href="https://skiesaltair.s3.eu-north-1.amazonaws.com/skies_altair_tech/Skies_altair.html"
-                target="_blank">Skies
-                Altair Technologies</a></p>
-    </footer>
-    </div>
-    <script src="skies_tech.js"></script>
-
-    <script src="//code.tidio.co/o2vdo1rjcqen1awdkzxgztzke5tgungf.js" async></script>
 
 </body>
 
