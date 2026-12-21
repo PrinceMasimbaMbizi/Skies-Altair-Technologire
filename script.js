@@ -168,55 +168,87 @@
     });
 
   });
-
-
   // ==========================================
   // 5. CONTACT FORM
   // ==========================================
 
   const projectForm = document.getElementById("projectForm");
 
-  projectForm?.addEventListener("submit", event => {
-
+  projectForm?.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
+    if (!projectForm.reportValidity()) return;
 
-    const name = form.get("name");
-    const email = form.get("email");
-    const company = form.get("company") || "Not provided";
-    const service = form.get("service");
-    const details = form.get("details") || "Not provided";
-
-    const subject = encodeURIComponent(
-      `Project enquiry: ${service}`
+    const submitButton = projectForm.querySelector(
+      'button[type="submit"], input[type="submit"]'
     );
 
-    const body = encodeURIComponent(
+    const formNote = document.getElementById("formNote");
 
-      `PROJECT ENQUIRY - SKIES ALTAIR TECHNOLOGIES
+    const originalButtonText = submitButton
+      ? submitButton.innerHTML
+      : "";
 
-Name: ${name}
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending enquiry...";
+    }
 
-Email: ${email}
+    if (formNote) {
+      formNote.textContent = "Sending your enquiry securely...";
+      formNote.style.color = "";
+    }
 
-Company: ${company}
+    try {
+      const formData = new FormData(projectForm);
+      const formValues = Object.fromEntries(formData.entries());
 
-Service: ${service}
+      const response = await fetch(
+        "https://formsubmit.co/ajax/info@skiesaltairtechnologies.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(formValues)
+        }
+      );
 
-Project Details:
-${details}
+      const result = await response.json();
 
-Sent through the Skies Altair Technologies website.`
+      if (!response.ok || result.success !== "true") {
+        throw new Error(
+          result.message || "Unable to send your enquiry."
+        );
+      }
 
-    );
+      projectForm.reset();
 
-    // Open visitor's email application
-    window.location.href =
-      `mailto:info@skiesaltair.com?subject=${subject}&body=${body}`;
+      if (formNote) {
+        formNote.textContent =
+          "Thank you! Your enquiry has been sent successfully. We will be in touch soon.";
 
+        formNote.style.color = "#00dca8";
+      }
+
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      if (formNote) {
+        formNote.textContent =
+          error.message || "Sorry, your enquiry could not be sent. Please try again.";
+
+        formNote.style.color = "#ff5b75";
+      }
+
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonText;
+      }
+    }
   });
-
 
   // ==========================================
   // 6. AUTOMATIC COPYRIGHT YEAR

@@ -768,6 +768,7 @@
           <img src="assets/welcome.png" alt="Skies Altair Technologies">
           <div class="stage-footer"><span>INTELLIGENCE</span><b>×</b><span>DESIGN</span></div>
         </div>
+      </div>
     </section>
 
     <div class="ticker">
@@ -960,7 +961,7 @@
               A professional digital presence for welding,
               fabrication, structural steelwork and construction services.
             </p>
-            <a href="#contact">Explore Project <span>↗</span></a>
+            <a href="https://scott-welding-8o6d.onrender.com">Explore Project <span>↗</span></a>
           </div>
         </article>
 
@@ -1254,6 +1255,7 @@
 
           <a href="#contact">Build Something With Us ↗</a>
         </div>
+      </div>
 
     </section>
 
@@ -1459,7 +1461,7 @@
             <div class="bank-details">
               <div class="bank-row"><span>Account holder</span><strong>SKIES ALTAIR TECHNOLOGIES</strong></div>
               <div class="bank-row"><span>Bank</span><strong>First National Bank (FNB)</strong></div>
-              <div class="bank-row"><span>Account type</span><strong>BUSSINESS</strong></div>
+              <div class="bank-row"><span>Account type</span><strong>BUSINESS</strong></div>
               <div class="bank-row copy-row">
                 <div><span>Account number</span><strong id="fnbAccount">7273 2388 2913 1384</strong></div>
                 <button type="button" data-copy-bank="fnbAccount">Copy</button>
@@ -1509,6 +1511,7 @@
         <div class="about-art reveal">
           <div class="about-halo"></div>
           <div class="about-monogram">
+
             <div class="about-logo-circle">
               <img src="assets/Skies_Altair_LOGO.webp" alt="Skies Altair Technologies" class="about-company-logo">
             </div>
@@ -1545,40 +1548,39 @@
           <p>Tell us what you are working on. Whether it is a website, a custom platform, an AI idea or a DevOps
             challenge, we would love to hear about it.</p>
           <div class="direct-contact"><small>EMAIL THE TEAM</small><a
-              href="mailto:info@skiesaltair.com">info@skiestech.com
-              ↗</a><a href="mailto:prince@skiesaltair.com">prince@skiestech.com ↗</a><small
-              class="whatsapp-label">WHATSAPP</small><a
+              href="mailto:info@skiesaltairtechnologies.com">info@skiesaltairtechnologies.com
+              ↗</a>
+
+            <small class="whatsapp-label">WHATSAPP</small><a
               href="https://wa.me/27743311202?text=Hello%20Skies%20Altair%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project."
-              target="_blank" rel="noopener">+27 74 331 1202 ↗</a></div>
+              target="_blank" rel="noopener">+27 74 331 1202 ↗</a>
+          </div>
         </div>
 
-        <form class="contact-form reveal" id="projectForm" action="https://formsubmit.co/info@skiestech.com"
-          method="POST">
+        <form class="contact-form reveal" id="projectForm"
+          action="https://formsubmit.co/ajax/info@skiesaltairtechnologies.com" method="POST">
 
           <input type="hidden" name="_subject" value="New Project Enquiry - Skies Altair Technologies">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="true">
 
           <div class="form-top">
-            <span>PROJECT ENQUIRY / 001</span>
-            <span class="online">
-              <i></i> OPEN TO ENQUIRIES
-            </span>
+            <span>PROJECT ENQUIRY</span>
+            <span class="online"><i></i> OPEN TO ENQUIRIES</span>
           </div>
 
           <label>
             Your name
-            <input name="name" autocomplete="name" required placeholder="Your full name">
+            <input type="text" name="name" autocomplete="name" placeholder="Your full name" required>
           </label>
 
           <label>
             Email address
-            <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+            <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
           </label>
 
           <label>
             Company (optional)
-            <input name="company" autocomplete="organization" placeholder="Your business name">
+            <input type="text" name="company" autocomplete="organization" placeholder="Your business name">
           </label>
 
           <label>
@@ -1607,7 +1609,7 @@
           </button>
 
           <p class="form-note" id="formNote">
-            Your enquiry will be securely submitted to the Skies Altair Technologies team.
+            Your enquiry will be submitted to the Skies Altair Technologies team.
             We look forward to working with you.
           </p>
 
@@ -1691,6 +1693,37 @@
         }
       });
     });
+
+
+    document.querySelectorAll("[data-copy-bank]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const element = document.getElementById(button.dataset.copyBank);
+        const status = document.getElementById("bankCopyStatus");
+        const value = element ? element.textContent.trim() : "";
+
+        if (!value || value.startsWith("YOUR ")) {
+          status.textContent = "Add your real banking details before using the copy buttons.";
+          return;
+        }
+
+        try {
+          await navigator.clipboard.writeText(value);
+          const original = button.textContent;
+          button.textContent = "Copied ✓";
+          status.textContent = "Bank detail copied.";
+
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+
+        } catch (error) {
+          status.textContent = "Copy unavailable. Please select and copy the detail manually.";
+        }
+      });
+    });
+
+
+
   </script>
 
 
