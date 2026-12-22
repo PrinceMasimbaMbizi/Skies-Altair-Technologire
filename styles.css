@@ -1855,7 +1855,7 @@ body.service-modal-open {
    position: absolute;
    inset: 0;
    background: rgba(2, 3, 12, .82);
-   backdrop-filter: blur(12px)
+   backdrop-filter: blur(3px)
 }
 
 .service-modal-dialog {
@@ -1865,7 +1865,7 @@ body.service-modal-open {
    overflow: auto;
    background: linear-gradient(145deg, #121329, #090b19 72%);
    border: 1px solid rgba(91, 210, 255, .34);
-   box-shadow: 0 30px 100px #000b, 0 0 65px #564dff20;
+   box-shadow: 0 16px 48px #0009;
    padding: clamp(22px, 3.2vw, 38px);
    outline: none
 }
@@ -1944,6 +1944,7 @@ body.service-modal-open {
 }
 
 .service-main-image-wrap>img {
+   background: #0b1020;
    width: 100%;
    height: 100%;
    display: block;
@@ -3152,4 +3153,29 @@ body.service-modal-open {
    .demo-explore span {
       transition: none;
    }
+}
+
+
+/* ==MOBILE FORM ZOOM FIXs ============= */
+
+@media screen and (max-width: 768px) {
+
+   #projectForm input:not([type="hidden"]),
+   #projectForm select,
+   #projectForm textarea {
+      font-size: 16px !important;
+      line-height: 1.5;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      transform: none !important;
+      -webkit-text-size-adjust: 100%;
+   }
+
+   #projectForm input,
+   #projectForm select,
+   #projectForm textarea {
+      touch-action: manipulation;
+   }
+
 }
